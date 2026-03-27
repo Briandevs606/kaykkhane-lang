@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Revived Ghouls | AI Guide Verification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0a1a2f 50%, #0b2b3b 100%);
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        /* Frozen Particles Animation */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.8);
+            pointer-events: none;
+            z-index: 1000;
+            animation: fall linear forwards;
+            font-size: 1rem;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* Frost Overlay */
+        .frost-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 20% 40%, rgba(173, 216, 230, 0.03) 0%, transparent 70%);
+            z-index: 2;
+        }
+
+        /* Main Container */
+        .dashboard {
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto;
+            background: rgba(10, 25, 35, 0.75);
+            backdrop-filter: blur(20px);
+            border-radius: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header with Döner Menu */
+        .header {
+            padding: 20px 20px 16px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ice-icon {
+            font-size: 38px;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .header-text h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #a0e9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header-text p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.7rem;
+        }
+
+        /* Döner Menu Button */
+        .doner-menu-btn {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 100;
+        }
+
+        .doner-menu-btn:active {
+            transform: scale(0.95);
+        }
+
+        .doner-line {
+            width: 22px;
+            height: 2px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .doner-menu-btn.active .doner-line:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .doner-menu-btn.active .doner-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .doner-menu-btn.active .doner-line:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Döner Menu Dropdown */
+        .doner-dropdown {
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            background: linear-gradient(145deg, rgba(15, 35, 45, 0.98), rgba(10, 25, 35, 0.98));
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(100, 200, 255, 0.3);
+            width: 260px;
+            overflow: hidden;
+            z-index: 200;
+            transform: scale(0.9);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .doner-dropdown.active {
+            transform: scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-item {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:active {
+            background: rgba(100, 200, 255, 0.1);
+        }
+
+        .menu-icon {
+            font-size: 22px;
+        }
+
+        .menu-text {
+            flex: 1;
+        }
+
+        .menu-title {
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .menu-sub {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.7rem;
+            margin-top: 2px;
+        }
+
+        .menu-arrow {
+            color: #8dd0ff;
+            font-size: 18px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 16px 20px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(4px);
+            border-radius: 20px;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #8dd0ff;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Content Sections */
+        .content {
+            padding: 16px 20px 24px;
+        }
+
+        .dashboard-section {
+            display: block;
+            transition: all 0.3s;
+        }
+
+        .dashboard-section.hidden {
+            display: none;
+        }
+
+        /* Revived Ghouls Dashboard with Image */
+        .ghouls-dashboard {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            border-radius: 28px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ghouls-image-container {
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            border: 3px solid rgba(255, 100, 100, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ghouls-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .ghouls-image-container:hover .ghouls-image {
+            transform: scale(1.02);
+        }
+
+        /* Canvas Fallback Styling */
+        .image-fallback-canvas {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .ghouls-title-section {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .ghouls-title-section h2 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #ff6b6b, #ff8c8c, #ffaaaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .ghouls-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 24px;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+        }
+
+        .ghouls-stat {
+            text-align: center;
+        }
+
+        .ghouls-stat-number {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ff8c8c;
+        }
+
+        .ghouls-stat-label {
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 4px;
+        }
+
+        .verify-community-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #8b5a2b, #5a3a1a);
+            border: 1px solid rgba(255, 200, 100, 0.5);
+            padding: 16px;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+
+        .verify-community-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Verification Steps */
+        .verification-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            border-radius: 28px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .step-card.locked {
+            opacity: 0.6;
+            filter: blur(2px);
+            pointer-events: none;
+            position: relative;
+        }
+
+        .step-card.locked::after {
+            content: '🔒 LOCKED';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 8px 16px;
+            border-radius: 40px;
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            z-index: 10;
+            pointer-events: none;
+            border: 1px solid #ff6b6b;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #2c7da0, #1f5068);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .step-status {
+            margin-left: auto;
+            font-size: 24px;
+        }
+
+        .step-link-btn {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-bottom: 12px;
+        }
+
+        .step-link-btn.discord {
+            background: linear-gradient(90deg, #5865F2, #4752c4);
+            border: 1px solid rgba(88, 101, 242, 0.5);
+        }
+
+        .step-link-btn.roblox {
+            background: linear-gradient(90deg, #2c5a7a, #1e3a5a);
+            border: 1px solid rgba(100, 200, 255, 0.5);
+        }
+
+        .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+        }
+
+        .step-verify-btn {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 12px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .step-verify-btn.verified {
+            background: linear-gradient(90deg, #1f6d49, #0e4d33);
+            border-color: rgba(0, 255, 200, 0.5);
+        }
+
+        .final-status {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 28px;
+            text-align: center;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .locked-message {
+            color: #ff6b6b;
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 12px;
+            padding: 10px;
+            background: rgba(255, 100, 100, 0.15);
+            border-radius: 20px;
+        }
+
+        .warning-message {
+            background: rgba(255, 100, 100, 0.2);
+            border: 1px solid #ff6b6b;
+            border-radius: 20px;
+            padding: 12px;
+            margin-bottom: 16px;
+            text-align: center;
+            color: #ff8c8c;
+            font-size: 0.8rem;
+        }
+
+        /* AI Chat Head Styles */
+        .ai-chat-head {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            cursor: pointer;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .ai-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .ai-avatar span {
+            font-size: 36px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Chat Window */
+        .chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 320px;
+            max-width: calc(100vw - 40px);
+            background: linear-gradient(145deg, rgba(20, 35, 45, 0.98), rgba(10, 25, 35, 0.98));
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(100, 200, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .chat-header-text h4 {
+            color: white;
+            font-size: 1rem;
+        }
+
+        .chat-header-text p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.7rem;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            height: 350px;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            display: flex;
+            gap: 10px;
+        }
+
+        .message.ai {
+            justify-content: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 0.85rem;
+        }
+
+        .message.ai .message-bubble {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .chat-input-area {
+            padding: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            padding: 10px 16px;
+            color: white;
+            font-family: inherit;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 40px;
+            padding: 0 20px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .quick-actions {
+            padding: 8px 16px 16px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.7rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        .verified-glow {
+            animation: glowPulse 1.5s infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 5px rgba(100, 200, 255, 0.5); }
+            50% { text-shadow: 0 0 15px rgba(100, 200, 255, 0.8); }
+        }
+
+        @media (max-width: 480px) {
+            .chat-window { width: 300px; bottom: 90px; }
+            .chat-messages { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+<div class="frost-overlay"></div>
+
+<!-- AI Chat Head -->
+<div class="ai-chat-head" id="aiChatHead">
+    <div class="ai-avatar">
+        <span>🤖</span>
+        <div class="notification-badge">1</div>
+    </div>
+</div>
+
+<!-- Chat Window -->
+<div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+        <div class="chat-header-info">
+            <div class="chat-avatar">🤖</div>
+            <div class="chat-header-text">
+                <h4>Frozen Guide AI</h4>
+                <p>Online • Ready to help</p>
+            </div>
+        </div>
+        <button class="close-chat" id="closeChatBtn">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="message ai">
+            <div class="message-avatar">🤖</div>
+            <div class="message-bubble">
+                👋 Hi! I'm your Frozen Guide AI. I'll help you verify!<br><br>
+                <strong>Steps:</strong><br>
+                1️⃣ Join Discord → Verify<br>
+                2️⃣ Join Roblox → Verify<br><br>
+                Ask me anything! 💙
+            </div>
+        </div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Ask me...">
+        <button class="send-btn" id="sendBtn">Send</button>
+    </div>
+    <div class="quick-actions">
+        <button class="quick-btn" data-question="How to verify Discord?">💬 Discord Help</button>
+        <button class="quick-btn" data-question="How to verify Roblox?">🎮 Roblox Help</button>
+        <button class="quick-btn" data-question="Verification steps">📋 Steps</button>
+    </div>
+</div>
+
+<div class="dashboard">
+    <div class="header">
+        <div class="header-left">
+            <div class="ice-icon">☠️</div>
+            <div class="header-text">
+                <h1>Revived Ghouls</h1>
+                <p>Revived Ghouls Elite</p>
+            </div>
+        </div>
+        <div class="doner-menu-btn" id="donerMenuBtn">
+            <div class="doner-line"></div>
+            <div class="doner-line"></div>
+            <div class="doner-line"></div>
+        </div>
+        
+        <div class="doner-dropdown" id="donerDropdown">
+            <div class="menu-item" data-section="ghouls">
+                <div class="menu-icon">🧟</div>
+                <div class="menu-text">
+                    <div class="menu-title">Revived Ghouls</div>
+                    <div class="menu-sub">Main Dashboard</div>
+                </div>
+                <div class="menu-arrow">→</div>
+            </div>
+            <div class="menu-item" data-section="verify">
+                <div class="menu-icon">🔐</div>
+                <div class="menu-text">
+                    <div class="menu-title">Verification System</div>
+                    <div class="menu-sub">2-Step Authorization</div>
+                </div>
+                <div class="menu-arrow">→</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value" id="memberCount">4.7K</div>
+            <div class="stat-label">Active Members</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="verifyStatus">🔒</div>
+            <div class="stat-label">Verification</div>
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- Revived Ghouls Dashboard with Image -->
+        <div id="ghoulsSection" class="dashboard-section">
+            <div class="ghouls-dashboard">
+                <div class="ghouls-image-container" id="imageContainer">
+                    <img id="ghoulsImage" class="ghouls-image" 
+                         src="https://image2url.com/r2/default/images/1774516687645-00c11184-fdfe-43b9-a51c-1d9ba1104710.jpeg"
+                         alt="Revived Ghouls"
+                         style="width: 100%; height: auto; display: block;">
+                </div>
+                <div class="ghouls-title-section">
+                    <h2>🧟 REVIVED GHOULS 🧟</h2>
+                </div>
+                <div class="ghouls-stats">
+                    <div class="ghouls-stat">
+                        <div class="ghouls-stat-number">2,847</div>
+                        <div class="ghouls-stat-label">Ghouls Risen</div>
+                    </div>
+                    <div class="ghouls-stat">
+                        <div class="ghouls-stat-number">156</div>
+                        <div class="ghouls-stat-label">Elite Members</div>
+                    </div>
+                    <div class="ghouls-stat">
+                        <div class="ghouls-stat-number">#1</div>
+                        <div class="ghouls-stat-label">Ranking</div>
+                    </div>
+                </div>
+                <button class="verify-community-btn" id="goToVerifyBtn">
+                    <span>🔐</span> Start Verification <span>❄️</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Verification System -->
+        <div id="verifySection" class="dashboard-section hidden">
+            <div class="verification-container">
+                <div class="warning-message" id="warningMsg">
+                    <span>⚠️</span> Discord Authorization Required First! <span>⚠️</span>
+                </div>
+                
+                <div class="step-card" id="step1Card">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Discord Server Authorization</div>
+                        <div class="step-status" id="step1Status">🔒</div>
+                    </div>
+                    <a href="https://discord.gg/Q6Ej8SjeQ7" class="step-link-btn discord" id="discordLink" target="_blank">
+                        <div class="btn-content"><span>💬</span><span>Join Discord Server</span></div>
+                        <span>→</span>
+                    </a>
+                    <button class="step-verify-btn" id="verifyDiscordBtn">✓ Verify Discord Authorization</button>
+                    <div id="discordLockMsg" class="locked-message" style="display:none;">⚠️ Click Discord link first!</div>
+                </div>
+
+                <div class="step-card locked" id="step2Card">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Roblox Group Community</div>
+                        <div class="step-status" id="step2Status">🔒</div>
+                    </div>
+                    <div id="robloxLinkContainer">
+                        <div class="step-link-btn roblox disabled" style="pointer-events:none; opacity:0.5;">
+                            <div class="btn-content"><span>🔒</span><span>Locked - Complete Discord First</span></div>
+                            <span>🔒</span>
+                        </div>
+                    </div>
+                    <button class="step-verify-btn" id="verifyRobloxBtn" disabled>🔒 Locked</button>
+                    <div class="locked-message">🔒 Complete Discord first!</div>
+                </div>
+
+                <div class="final-status" id="finalStatus">
+                    <div id="finalMessage">⏳ Complete Step 1 to begin!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Create fallback canvas image with "REVIVED GHOULS RIP"
+    function createFallbackImage() {
+        const container = document.getElementById('imageContainer');
+        const imgElement = document.getElementById('ghoulsImage');
+        
+        if (imgElement) {
+            // Create canvas as fallback
+            const canvas = document.createElement('canvas');
+            canvas.width = 400;
+            canvas.height = 500;
+            canvas.style.width = '100%';
+            canvas.style.height = 'auto';
+            canvas.style.display = 'block';
+            canvas.classList.add('ghouls-image');
+            
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#1a1a2e');
+            gradient.addColorStop(0.5, '#16213e');
+            gradient.addColorStop(1, '#0f0f1f');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Decorative particles
+            for(let i = 0; i < 100; i++) {
+                ctx.beginPath();
+                ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, Math.random() * 2, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 100, 100, ${Math.random() * 0.3})`;
+                ctx.fill();
+            }
+            
+            // Main text - REVIVED GHOULS RIP
+            ctx.font = 'bold 44px "Segoe UI", "Poppins"';
+            ctx.fillStyle = '#ff6b6b';
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = '#ff0000';
+            ctx.textAlign = 'center';
+            ctx.fillText('REVIVED', canvas.width/2, 170);
+            
+            ctx.font = 'bold 52px "Segoe UI", "Poppins"';
+            ctx.fillStyle = '#ff8c8c';
+            ctx.fillText('GHOULS', canvas.width/2, 250);
+            
+            ctx.font = '36px "Segoe UI", "Poppins"';
+            ctx.fillStyle = '#808080';
+            ctx.fillText('RIP', canvas.width/2, 340);
+            
+            ctx.font = '42px "Segoe UI"';
+            ctx.fillStyle = '#ff6b6b';
+            ctx.fillText('💀', canvas.width/2 - 70, 440);
+            ctx.fillText('🧟', canvas.width/2 + 70, 440);
+            
+            ctx.shadowBlur = 0;
+            
+            // Replace image with canvas
+            imgElement.parentNode.replaceChild(canvas, imgElement);
+            console.log('✅ Fallback image created with REVIVED GHOULS RIP');
+        }
+    }
+    
+    // Try to load image, use fallback if fails
+    const img = document.getElementById('ghoulsImage');
+    if (img) {
+        img.onerror = function() {
+            console.log('Image failed to load, creating fallback...');
+            createFallbackImage();
+        };
+        
+        // Add timestamp to bypass cache
+        img.src = 'https://image2url.com/r2/default/images/1774516687645-00c11184-fdfe-43b9-a51c-1d9ba1104710.jpeg?t=' + Date.now();
+    }
+    
+    // Snowflakes
+    function createSnowflake() {
+        const sf = document.createElement('div');
+        sf.classList.add('snowflake');
+        sf.innerHTML = ['❄️','✨','💠','🧟'][Math.floor(Math.random()*4)];
+        sf.style.left = Math.random() * window.innerWidth + 'px';
+        sf.style.fontSize = (Math.random() * 14 + 8) + 'px';
+        sf.style.animationDuration = Math.random() * 4 + 3 + 's';
+        document.body.appendChild(sf);
+        setTimeout(() => sf.remove(), 7000);
+    }
+    setInterval(createSnowflake, 300);
+    
+    // Chat System
+    const chatHead = document.getElementById('aiChatHead');
+    const chatWindow = document.getElementById('chatWindow');
+    const closeChatBtn = document.getElementById('closeChatBtn');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const chatMessages = document.getElementById('chatMessages');
+    
+    function addMessage(text, isUser = false) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+        messageDiv.innerHTML = `
+            <div class="message-avatar">${isUser ? '👤' : '🤖'}</div>
+            <div class="message-bubble">${text}</div>
+        `;
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    
+    function getAIResponse(question) {
+        const q = question.toLowerCase();
+        if (q.includes('discord')) {
+            return "📌 **Discord Verification:**\n\n1️⃣ Click 'Join Discord Server'\n2️⃣ Join the server\n3️⃣ Click 'Verify Discord Authorization'\n\n💡 Make sure you actually join before verifying!";
+        } else if (q.includes('roblox')) {
+            return "🎮 **Roblox Verification:**\n\n⚠️ Complete Discord first!\n\n1️⃣ After Discord verified, Roblox unlocks\n2️⃣ Click 'Join Roblox Group'\n3️⃣ Join the group\n4️⃣ Click 'Verify Roblox Group'";
+        } else if (q.includes('step')) {
+            return "📋 **Verification Steps:**\n\n**Step 1:** Discord Server\n• Join Discord\n• Verify\n\n**Step 2:** Roblox Group\n• Unlocks after Step 1\n• Join Roblox\n• Verify\n\n🎉 Both steps = Full Verification!";
+        } else {
+            return "💙 Ask me about:\n• Discord verification\n• Roblox verification\n• Verification steps\n\nI'm here to help! 😊";
+        }
+    }
+    
+    function sendMessage() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+        addMessage(text, true);
+        chatInput.value = '';
+        setTimeout(() => {
+            addMessage(getAIResponse(text), false);
+        }, 500);
+    }
+    
+    chatHead.addEventListener('click', () => {
+        chatWindow.classList.toggle('active');
+        const badge = document.querySelector('.notification-badge');
+        if (badge) badge.style.display = 'none';
+    });
+    
+    closeChatBtn.addEventListener('click', () => chatWindow.classList.remove('active'));
+    sendBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+    
+    document.querySelectorAll('.quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            chatInput.value = btn.dataset.question;
+            sendMessage();
+        });
+    });
+    
+    // Verification Logic
+    let discordVerified = false, discordClicked = false, robloxVerified = false;
+    const discordLinkEl = document.getElementById('discordLink');
+    const verifyDiscordBtnEl = document.getElementById('verifyDiscordBtn');
+    const verifyRobloxBtnEl = document.getElementById('verifyRobloxBtn');
+    const step1StatusEl = document.getElementById('step1Status');
+    const step2StatusEl = document.getElementById('step2Status');
+    const discordLockMsgEl = document.getElementById('discordLockMsg');
+    const finalMessageEl = document.getElementById('finalMessage');
+    const verifyStatusEl = document.getElementById('verifyStatus');
+    const step2CardEl = document.getElementById('step2Card');
+    const warningMsgEl = document.getElementById('warningMsg');
+    
+    discordLinkEl.addEventListener('click', () => {
+        discordClicked = true;
+        discordLockMsgEl.style.display = 'none';
+        addMessage("🔗 Discord link clicked! After joining, click 'Verify Discord Authorization'.", false);
+    });
+    
+    verifyDiscordBtnEl.addEventListener('click', () => {
+        if (!discordClicked) {
+            discordLockMsgEl.style.display = 'block';
+            addMessage("⚠️ Please click the Discord link and join the server first!", false);
+            return;
+        }
+        if (!discordVerified) {
+            discordVerified = true;
+            step1StatusEl.innerHTML = '✅';
+            verifyDiscordBtnEl.innerHTML = '✓ Discord Authorized ✓';
+            verifyDiscordBtnEl.classList.add('verified');
+            verifyDiscordBtnEl.disabled = true;
+            
+            step2CardEl.classList.remove('locked');
+            const robloxContainer = document.getElementById('robloxLinkContainer');
+            robloxContainer.innerHTML = `<a href="https://shorturl.asia/ULhKY" class="step-link-btn roblox" id="robloxLink" target="_blank"><div class="btn-content"><span>🎮</span><span>Join Roblox Group (Unlocked)</span></div><span>→</span></a>`;
+            verifyRobloxBtnEl.disabled = false;
+            verifyRobloxBtnEl.innerHTML = '✓ I\'ve Joined Roblox Group';
+            step2StatusEl.innerHTML = '🔓';
+            warningMsgEl.style.display = 'none';
+            finalMessageEl.innerHTML = '✅ Step 1 Complete! Now complete Step 2!';
+            finalMessageEl.style.color = '#ffaa66';
+            
+            addMessage("✅ **Discord Verified!** Roblox section is now unlocked. Click the Roblox link and join the group!", false);
+            
+            const newRobloxLink = document.getElementById('robloxLink');
+            if (newRobloxLink) {
+                window.robloxClicked = false;
+                newRobloxLink.addEventListener('click', () => {
+                    window.robloxClicked = true;
+                    addMessage("🔗 Roblox link clicked! After joining, click 'Verify Roblox Group'.", false);
+                });
+            }
+            for(let i = 0; i < 15; i++) setTimeout(createSnowflake, i * 40);
+        }
+    });
+    
+    verifyRobloxBtnEl.addEventListener('click', () => {
+        if (!discordVerified) return;
+        if (!window.robloxClicked && !robloxVerified) {
+            addMessage("⚠️ Please click the 'Join Roblox Group' link first!", false);
+            return;
+        }
+        if (!robloxVerified) {
+            robloxVerified = true;
+            step2StatusEl.innerHTML = '✅';
+            verifyRobloxBtnEl.innerHTML = '✓ Roblox Group Verified ✓';
+            verifyRobloxBtnEl.classList.add('verified');
+            verifyRobloxBtnEl.disabled = true;
+            finalMessageEl.innerHTML = '✅ FULLY VERIFIED! Welcome to Revived Ghouls Elite! ☠️';
+            finalMessageEl.style.color = '#7df9ff';
+            verifyStatusEl.innerHTML = '✅';
+            verifyStatusEl.classList.add('verified-glow');
+            addMessage("🎉 **CONGRATULATIONS!** You are now fully verified! Welcome to Revived Ghouls Elite! ☠️", false);
+            for(let i = 0; i < 30; i++) setTimeout(createSnowflake, i * 40);
+        }
+    });
+    
+    window.robloxClicked = false;
+    
+    // Döner Menu
+    const donerBtn = document.getElementById('donerMenuBtn');
+    const donerDropdown = document.getElementById('donerDropdown');
+    const ghoulsSection = document.getElementById('ghoulsSection');
+    const verifySectionEl = document.getElementById('verifySection');
+    
+    donerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        donerBtn.classList.toggle('active');
+        donerDropdown.classList.toggle('active');
+    });
+    
+    document.addEventListener('click', (e) => {
+        if (!donerBtn.contains(e.target) && !donerDropdown.contains(e.target)) {
+            donerBtn.classList.remove('active');
+            donerDropdown.classList.remove('active');
+        }
+    });
+    
+    document.querySelectorAll('.menu-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const section = item.dataset.section;
+            if (section === 'ghouls') {
+                ghoulsSection.classList.remove('hidden');
+                verifySectionEl.classList.add('hidden');
+            } else if (section === 'verify') {
+                ghoulsSection.classList.add('hidden');
+                verifySectionEl.classList.remove('hidden');
+            }
+            donerBtn.classList.remove('active');
+            donerDropdown.classList.remove('active');
+        });
+    });
+    
+    const goToVerifyBtn = document.getElementById('goToVerifyBtn');
+    goToVerifyBtn.addEventListener('click', () => {
+        ghoulsSection.classList.add('hidden');
+        verifySectionEl.classList.remove('hidden');
+        donerBtn.classList.remove('active');
+        donerDropdown.classList.remove('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    // Member count animation
+    let count = 3700;
+    const targetCount = 4700;
+    const memberCountEl = document.getElementById('memberCount');
+    const countInterval = setInterval(() => {
+        if (count < targetCount) {
+            count += 25;
+            memberCountEl.textContent = (Math.min(count, targetCount) / 1000).toFixed(1) + 'K';
+        } else clearInterval(countInterval);
+    }, 40);
+</script>
+</body>
+</html>
